@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Obsidian 열기</title>
+</head>
+<body>
+<p id="msg">옵시디언을 여는 중...</p>
+<script>
+  // 링크는 # 뒤에 붙어 오므로 서버로 전송되지 않고 브라우저 안에서만 처리됨
+  var target = location.hash.slice(1);
+  if (/^obsidian:\/\//i.test(target)) {
+    location.replace(target);
+    document.getElementById('msg').innerHTML =
+      '안 열리면 <a id="go">여기</a>를 누르세요.';
+    document.getElementById('go').href = target;
+  } else {
+    document.getElementById('msg').textContent = 'obsidian:// 링크가 아닙니다.';
+  }
+</script>
+</body>
+</html>
